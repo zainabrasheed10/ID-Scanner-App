@@ -17,7 +17,7 @@ import androidx.navigation.compose.rememberNavController
 fun IDCardScannerApp() {
     val navController = rememberNavController()
     var scannedText by remember { mutableStateOf("") }
-    var translatedText by remember { mutableStateOf("") }
+    var rawText by remember { mutableStateOf("") }
 
     NavHost(
         navController = navController,
@@ -25,9 +25,9 @@ fun IDCardScannerApp() {
     ){
         composable("camera") {
             CameraScreen(
-                onTextScanned = { original, translated ->
+                onTextScanned = { original, text->
                     scannedText = original
-                    translatedText = translated
+                    rawText = original
                     navController.navigate("result")
                 }
             )
@@ -35,7 +35,7 @@ fun IDCardScannerApp() {
 
         composable("result") {
             ResultScreen(
-                translatedText = translatedText,
+                rawText = rawText,
                 onScanAgain = {
                     navController.popBackStack()
                 }

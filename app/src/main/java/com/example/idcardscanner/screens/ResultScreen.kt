@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun ResultScreen(
-    translatedText: String,
+    rawText: String,
     onScanAgain: () -> Unit
 ) {
     val clipboardManager = LocalClipboardManager.current
@@ -37,7 +37,7 @@ fun ResultScreen(
             modifier = Modifier.padding(top = 16.dp, bottom = 24.dp)
         )
 
-        // Translated Text Card
+        // Scanned Arabic Text Card
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -53,14 +53,14 @@ fun ResultScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Translated Text (English)",
+                        text = "Text (Arabic)",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.secondary
                     )
                     IconButton(
                         onClick = {
-                            clipboardManager.setText(AnnotatedString(translatedText))
+                            clipboardManager.setText(AnnotatedString(rawText))
                         }
                     ) {
                         Icon(
@@ -73,7 +73,7 @@ fun ResultScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = translatedText.ifEmpty { "Translation not available" },
+                    text = rawText.ifEmpty { "No Arabic text detected" },
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier
                         .fillMaxWidth()
