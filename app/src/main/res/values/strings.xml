@@ -1,0 +1,23 @@
+<resources>
+        <string name="app_name">ID Card Scanner</string>
+        <string name="enter_text">Enter text</string>
+        <string name="translate">Translate</string>
+        <string name="paste">Paste</string>
+        <string name="forget">Forget</string>
+        <string name="okay">Okay</string>
+        <string name="cancel">Cancel</string>
+        <string name="clear">Clear</string>
+        <string name="translation_error_hint">Translation error</string>
+        <string name="options">Options</string>
+        <string name="auto">Auto</string>
+        <string name="translate_from">Translate From</string>
+        <string name="translate_to">Translate To</string>
+        <string name="all_languages">All Languages</string>
+        <string name="nothing_here">Nothing here</string>
+        <string name="search">Search</string>
+        <string name="language_not_supported">Language not supported for speech</string>
+        <string name="unknown_error">Unknown error</string>
+        <string name="history">History</string>
+        <string name="favorites">Favorites</string>
+        <string name="about">About</string>
+</resources>
